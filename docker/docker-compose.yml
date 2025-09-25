@@ -1,0 +1,32 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    image: e2ee-backend
+    ports:
+      - "8080:8080"
+
+  alice:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: e2ee-client
+    depends_on:
+      - backend
+
+  bob:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: e2ee-client
+    depends_on:
+      - backend
+
+  charlie:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    image: e2ee-client
+    depends_on:
+      - backend

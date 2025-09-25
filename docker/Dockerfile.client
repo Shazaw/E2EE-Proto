@@ -1,0 +1,12 @@
+FROM rust:1.84 AS build
+WORKDIR /app
+COPY Cargo.toml ./
+COPY backend ./backend
+COPY client ./client
+RUN cargo build -p client --release
+
+FROM debian:bookworm-slim
+COPY --from=build /etc/ssl/certs /etc/ssl/certs
+WORKDIR /app
+COPY --from=build /app/target/release/client /usr/local/bin/client
+ENTRYPOINT ["client"]
